@@ -40,12 +40,27 @@ jobs:
       - name: Build Custom Image
         uses: blue-build/github-action@v1.14
         with:
-          cli_version: v0.9.28
+          # chunkah support landed in blue-build/cli v0.9.36
+          cli_version: v0.9.42
           recipe: ${{ matrix.recipe }}
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
-          build_chunked_oci: true
+
+          # Rechunk with chunkah instead of `build_chunked_oci`.
+          # chunkah assigns files to layers by RPM package (content-based), so a
+          # layer keeps the same digest as long as the packages inside it are
+          # unchanged. `build_chunked_oci` re-groups the whole tree on every
+          # build, which is why almost every layer changed and got re-downloaded.
+          # chunkah also prunes the leftover /sysroot/ostree repo that
+          # build_chunked_oci leaves inside the image (~680 MB, rebuilt every
+          # build) and is the rechunker recommended upstream.
+          chunkah: true
+
+          # The default of 128 was hit by this image, which crammed 252 packages
+          # into one 620 MB layer: a single package update re-downloaded all of
+          # it. More layers = finer chunks = smaller updates.
+          max_layers: 256
 
           # enabled by default, disable if your image is small and you want faster builds
           maximize_build_space: true

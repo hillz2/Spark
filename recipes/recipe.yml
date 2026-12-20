@@ -15,6 +15,16 @@ modules:
 
   # 3. Install RPM Packages (Trimmed & Optimized)
   - type: rpm-ostree
+    # Drop base-image packages we don't need. Removing them keeps them out of
+    # the image (smaller chunks, less to re-download when they would update):
+    #  - firefox / firefox-langpacks: the browser is installed from the
+    #    org.mozilla.firefox Flatpak instead (nothing requires the RPM).
+    #  - nvidia-gpu-firmware: no NVIDIA GPU (nothing requires it;
+    #    linux-firmware does not depend on it).
+    remove:
+      - firefox
+      - firefox-langpacks
+      - nvidia-gpu-firmware
     install:
       # --- Core & Shell ---
       - git
