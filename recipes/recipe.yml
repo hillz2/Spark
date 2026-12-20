@@ -134,6 +134,7 @@ modules:
       - NetworkManager
       - NetworkManager-tui
       - NetworkManager-wifi
+      - speedtest-cli
 
       # --- System Diagnostics ---
       - smartmontools
@@ -151,12 +152,7 @@ modules:
       - python3-colorama
       - python3-capstone
 
-  # 3b. Install the official Ookla Speedtest CLI (not Fedora's speedtest-cli)
-  - type: script
-    scripts:
-      - install_speedtest.sh
-
-  # 3c. Build the out-of-tree AIC8800D80 USB Wi-Fi driver (Tenda U11, AX913B,
+  # 3b. Build the out-of-tree AIC8800D80 USB Wi-Fi driver (Tenda U11, AX913B,
   #     ...) against this image's kernel. It is recompiled automatically on
   #     every image rebuild, so it stays in sync with kernel updates.
   - type: script
