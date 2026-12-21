@@ -38,7 +38,7 @@ jobs:
       - name: Select image
         id: image
         run: |
-          IMAGE="ghcr.io/${{ github.repository }}:latest"
+          IMAGE="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]'):latest"
           if ! podman pull --quiet "$IMAGE"; then
             echo "::warning::Could not pull $IMAGE; falling back to ghcr.io/ublue-os/base-main:45"
             IMAGE="ghcr.io/ublue-os/base-main:45"

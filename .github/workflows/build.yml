@@ -68,7 +68,7 @@ jobs:
       - name: Update CHANGELOG.md
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: |
-          IMAGE_NAME="ghcr.io/${{ github.repository }}"
+          IMAGE_NAME="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]')"
           DATE_STAMP=$(date +'%Y-%m-%d %H:%M:%S')
           BUILD_ID="${{ github.run_id }}"
 

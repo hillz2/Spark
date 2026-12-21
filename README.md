@@ -1,4 +1,4 @@
-# my-hyprland-os
+# Spark
 
 <img width="1920" height="1080" alt="Screenshot_19-Jan_11-34-31_18840" src="https://github.com/user-attachments/assets/d1ba7d7d-733f-4aea-a380-24971e6e17f9" />
 
@@ -37,7 +37,7 @@ It is designed to be a "batteries-included" base system that decouples the immut
 ## 🏗️ Architecture: Decoupled Dotfiles
 
 To prevent rebuilding the entire operating system image for minor visual adjustments, this OS uses a **Decoupled Bootstrap Architecture**:
-1. **The OS Image (`my-hyprland-os`):** Ships only system-level dependencies, binaries, and a clean `/etc/skel` folder containing a single first-login systemd service.
+1. **The OS Image (`Spark`):** Ships only system-level dependencies, binaries, and a clean `/etc/skel` folder containing a single first-login systemd service.
 2. **The User Rice (`Dotfiles`):** Cloned manually after installation to allow instant, real-time configuration edits via symlinks.
 
 ---
@@ -47,7 +47,7 @@ To prevent rebuilding the entire operating system image for minor visual adjustm
 To switch to this image, run the following command:
 
 ```bash
-rpm-ostree rebase ostree-unverified-registry:ghcr.io/hillz2/my-hyprland-os:latest
+rpm-ostree rebase ostree-unverified-registry:ghcr.io/hillz2/spark:latest
 ```
 
 Once the process completes, restart your system:
@@ -59,7 +59,7 @@ systemctl reboot
 Now switch to the signed image:
 
 ```bash
-rpm-ostree rebase ostree-image-signed:docker://ghcr.io/hillz2/my-hyprland-os:latest
+rpm-ostree rebase ostree-image-signed:docker://ghcr.io/hillz2/spark:latest
 ```
 
 ---
@@ -83,7 +83,7 @@ Refer to the `Dotfiles` repository documentation for the exact routing commands 
 To switch to this image using `bootc`:
 
 ```bash
-sudo bootc switch ghcr.io/hillz2/my-hyprland-os:latest
+sudo bootc switch ghcr.io/hillz2/spark:latest
 ```
 
 To update your system using `bootc`:
