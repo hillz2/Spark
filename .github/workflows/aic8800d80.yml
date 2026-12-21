@@ -26,6 +26,7 @@ concurrency:
 
 permissions:
   contents: read
+  packages: read
 
 jobs:
   compile:
@@ -35,14 +36,30 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Log in to GHCR
+        run: echo "${{ github.token }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+
       - name: Select image
         id: image
         run: |
+          pull_image() {
+            local image="$1" attempt
+            for attempt in 1 2 3; do
+              if podman pull --quiet "$image"; then
+                return 0
+              fi
+              if [ "$attempt" -lt 3 ]; then
+                echo "Podman pull failed (attempt $attempt/3); retrying in 10s..."
+                sleep 10
+              fi
+            done
+            return 1
+          }
           IMAGE="ghcr.io/$(echo '${{ github.repository }}' | tr '[:upper:]' '[:lower:]'):latest"
-          if ! podman pull --quiet "$IMAGE"; then
+          if ! pull_image "$IMAGE"; then
             echo "::warning::Could not pull $IMAGE; falling back to ghcr.io/ublue-os/base-main:45"
             IMAGE="ghcr.io/ublue-os/base-main:45"
-            podman pull --quiet "$IMAGE"
+            pull_image "$IMAGE"
           fi
           echo "image=$IMAGE" >> "$GITHUB_OUTPUT"
 

@@ -4,6 +4,8 @@ on:
     - cron:
         "0 0 1 * *"  
   push:
+    branches:
+      - main
     paths-ignore: # don't rebuild if only documentation has changed
       - "**.md"
 
@@ -46,6 +48,9 @@ jobs:
           cosign_private_key: ${{ secrets.SIGNING_SECRET }}
           registry_token: ${{ github.token }}
           pr_event_number: ${{ github.event.number }}
+          # PR builds (including Dependabot PRs) don't have access to signing
+          # secrets, so only build locally on PRs instead of pushing/signing.
+          push: ${{ github.event_name != 'pull_request' }}
 
           # Rechunk with chunkah instead of `build_chunked_oci`.
           # chunkah assigns files to layers by RPM package (content-based), so a
@@ -73,6 +78,7 @@ jobs:
           BUILD_ID="${{ github.run_id }}"
 
           echo "Pulling newly built image to inspect contents..."
+          echo "${{ github.token }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
           podman pull -q "$IMAGE_NAME:latest"
 
           # Extract Kernel Version
