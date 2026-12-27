@@ -185,7 +185,7 @@ modules:
   # 5. Flatpak Configuration
   - type: default-flatpaks
     configurations:
-      - container: system
+      - scope: system
         notify: false
         install:
           - com.github.tchx84.Flatseal
